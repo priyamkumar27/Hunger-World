@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Complete Categorized Menu | Hunger World - Khagaul, Patna</title>
+    <meta name="description" content="Explore the full 16-item menu categorized by Noodles & Manchurian, Chilli Specials, Lacha Rolls, and Fried Rice at Hunger World in Khagaul, Patna."/>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@100..900&display=swap" rel="stylesheet"/>
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4af37",
+                        "primary-container": "#b89628",
+                        "on-primary": "#000000",
+                        "background": "#0d0d0d",
+                        "on-background": "#f5f5f5",
+                        "surface": "#121212",
+                        "on-surface": "#e0e0e0",
+                        "on-surface-variant": "#a0a0a0",
+                        "surface-container-low": "#181818",
+                        "surface-container-high": "#222222",
+                        "surface-container-lowest": "#080808"
+                    },
+                    fontFamily: {
+                        "display-lg": ["Playfair Display", "serif"],
+                        "headline-md": ["Playfair Display", "serif"],
+                        "body-lg": ["Montserrat", "sans-serif"],
+                        "body-md": ["Montserrat", "sans-serif"],
+                        "label-caps": ["Montserrat", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            scroll-behavior: smooth;
+            overflow-x: hidden !important;
+            max-width: 100vw !important;
+            width: 100% !important;
+            margin: 0;
+            padding: 0;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: #0b0b0b;
+            backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(212, 175, 55, 0.25);
+        }
+        .glass-card:hover {
+            background: #141414;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 1);
+        }
+    </style>
+</head>
+<body class="bg-black text-on-background font-body-md selection:bg-primary selection:text-on-primary">
+
+    <!-- Top Navigation Bar -->
+    <nav class="fixed top-3 left-3 right-3 sm:top-5 sm:left-6 sm:right-6 border-[0.5px] border-primary/30 bg-black/90 backdrop-blur-xl shadow-2xl flex justify-between items-center px-4 sm:px-8 py-3 sm:py-4 z-50 rounded-xl">
+        <a href="index.html" class="font-headline-md text-2xl text-primary tracking-tighter font-bold flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-3xl">arrow_back</span> Hunger World
+        </a>
+        <div class="hidden md:flex gap-8 font-label-caps text-xs">
+            <a class="text-on-surface hover:text-primary transition-colors py-1" href="index.html#home">Home</a>
+            <a class="text-primary border-b border-primary py-1 font-bold" href="#menu">Complete Menu</a>
+            <a class="text-on-surface hover:text-primary transition-colors py-1" href="index.html#reviews">Reviews</a>
+            <a class="text-on-surface hover:text-primary transition-colors py-1" href="index.html#contact">Contact</a>
+        </div>
+        <div class="flex items-center gap-3">
+            <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg font-label-caps text-xs transition-all duration-300 font-bold flex items-center gap-1.5 shadow-lg">
+                <span class="material-symbols-outlined text-base">delivery_dining</span> Zomato
+            </a>
+            <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20place%20an%20order" target="_blank" class="hidden sm:flex bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg font-label-caps text-xs transition-all font-bold shadow-lg items-center gap-1.5">
+                WhatsApp <span class="material-symbols-outlined text-base">chat</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Menu Page Header Banner -->
+    <header class="relative pt-40 pb-16 text-center px-4 bg-black border-b border-primary/10">
+        <div class="max-w-4xl mx-auto">
+            <span class="text-primary font-label-caps text-xs uppercase tracking-widest block mb-3 font-bold">Official Rate List Categorized Grid</span>
+            <h1 class="font-display-lg text-4xl md:text-6xl text-white mb-6 font-bold">Hunger World <span class="text-primary">Categorized Menu</span></h1>
+            <p class="text-on-surface-variant text-base md:text-lg max-w-2xl mx-auto mb-8">
+                Explore all 16 signature dishes divided into 4 food categories with Half & Full pricing in Khagaul, Patna.
+            </p>
+
+            <!-- Quick Jump Category Navigation Pills -->
+            <div class="flex flex-wrap justify-center gap-3 mt-8">
+                <a href="#cat-noodles" class="bg-primary text-on-primary font-label-caps text-xs px-6 py-3 rounded-full transition-all cursor-pointer font-bold shadow-lg flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base">ramen_dining</span> Noodles & Manchurian
+                </a>
+                <a href="#cat-chilli" class="border border-primary/40 text-on-surface hover:text-primary font-label-caps text-xs px-6 py-3 rounded-full transition-all cursor-pointer flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base">local_fire_department</span> Chilli Specials
+                </a>
+                <a href="#cat-rolls" class="border border-primary/40 text-on-surface hover:text-primary font-label-caps text-xs px-6 py-3 rounded-full transition-all cursor-pointer flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base">bakery_dining</span> Lacha Rolls
+                </a>
+                <a href="#cat-rice" class="border border-primary/40 text-on-surface hover:text-primary font-label-caps text-xs px-6 py-3 rounded-full transition-all cursor-pointer flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base">rice_bowl</span> Fried Rice
+                </a>
+                <a href="images/official_menu_board.jpg" target="_blank" class="border border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white font-label-caps text-xs px-6 py-3 rounded-full transition-all cursor-pointer flex items-center gap-2 font-bold shadow-lg">
+                    <span class="material-symbols-outlined text-base">image</span> Official Menu Card
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Categorized Grids Container -->
+    <main id="menu" class="max-w-container-max mx-auto px-4 md:px-12 py-16 space-y-20">
+
+        <!-- CATEGORY 1: Noodles & Manchurian -->
+        <section id="cat-noodles" class="space-y-8 scroll-mt-32">
+            <div class="flex items-center justify-between border-b border-primary/20 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined text-2xl">ramen_dining</span>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-2xl md:text-3xl text-white font-bold">Noodles & Manchurian</h2>
+                        <p class="text-xs text-on-surface-variant">Wok-fried Hakka noodles, gravy manchurian & Sichuan chilli momos</p>
+                    </div>
+                </div>
+                <span class="hidden sm:block bg-primary/10 text-primary border border-primary/30 text-xs font-label-caps px-4 py-1.5 rounded-full font-bold">
+                    5 Items Available
+                </span>
+            </div>
+
+            <!-- Noodles Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- 1. Veg Noodles -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80" alt="Veg Noodles" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-green-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-green-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span> Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Veg Noodles</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Fresh veggies wok-tossed with Hakka noodles and savory soy sauces.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹30</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹60</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Veg%20Noodles" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Egg Noodles -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=600&q=80" alt="Egg Noodles" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-amber-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-amber-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span> Egg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Egg Noodles</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Soft scrambled eggs and crisp vegetables tossed with aromatic noodles.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹50</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹100</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Egg%20Noodles" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Chicken Noodles -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80" alt="Chicken Noodles" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-red-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-red-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-red-500"></span> Non-Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Chicken Noodles</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Tender shredded chicken and fresh peppers wok-fried with Chinese spices.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹70</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹100</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chicken%20Noodles" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Veg Manchurian -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80" alt="Veg Manchurian" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-green-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-green-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span> Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Veg Manchurian</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Deep fried vegetable balls tossed in sweet & spicy soy garlic gravy.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹40</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹80</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Veg%20Manchurian" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Chilli Momo -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="images/chilli_momo_real.jpg" alt="Chilli Momo" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-red-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-red-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-red-500"></span> Spicy Special
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Chilli Momo</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Steamed/fried momos tossed in tangy spicy Sichuan chilli gravy.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹40</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹80</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chilli%20Momo" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORY 2: Chilli Specials -->
+        <section id="cat-chilli" class="space-y-8 scroll-mt-32">
+            <div class="flex items-center justify-between border-b border-primary/20 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-500">
+                        <span class="material-symbols-outlined text-2xl">local_fire_department</span>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-2xl md:text-3xl text-white font-bold">Chilli Specials</h2>
+                        <p class="text-xs text-on-surface-variant">Fiery wok-fried Chilli Chicken, Paneer & Mushroom specials</p>
+                    </div>
+                </div>
+                <span class="hidden sm:block bg-red-500/10 text-red-400 border border-red-500/30 text-xs font-label-caps px-4 py-1.5 rounded-full font-bold">
+                    4 Items Available
+                </span>
+            </div>
+
+            <!-- Chilli Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Chilli Chicken Boneless -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="images/chilli_chicken.jpg" alt="Chilli Chicken Boneless" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-red-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-red-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-red-500"></span> Non-Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Chilli Chicken (Boneless)</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Juicy boneless chicken cubes tossed with bell peppers & dark soy glaze.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹80</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹160</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chilli%20Chicken%20Boneless" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chilli Chicken Bone -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" alt="Chilli Chicken Bone" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-red-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-red-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-red-500"></span> Non-Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Chilli Chicken (Bone)</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Traditional bone-in chicken pieces sautéed in spicy Chinese gravy.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹70</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹140</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chilli%20Chicken%20Bone" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paneer Chilli -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80" alt="Paneer Chilli" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-green-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-green-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span> Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Paneer Chilli</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Golden fried paneer cubes coated with fiery chilli soy garlic sauce.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹80</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹160</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Paneer%20Chilli" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mushroom Chilli -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Mushroom Chilli" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-green-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-green-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span> Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Mushroom Chilli</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Fresh button mushrooms tossed with green chillies, onions & capsicum.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹80</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹160</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Mushroom%20Chilli" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORY 3: Lacha Rolls -->
+        <section id="cat-rolls" class="space-y-8 scroll-mt-32">
+            <div class="flex items-center justify-between border-b border-primary/20 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-500">
+                        <span class="material-symbols-outlined text-2xl">bakery_dining</span>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-2xl md:text-3xl text-white font-bold">Lacha Rolls</h2>
+                        <p class="text-xs text-on-surface-variant">Crispy, multi-layered Lacha Paratha rolls stuffed with veg, egg & chicken tikka</p>
+                    </div>
+                </div>
+                <span class="hidden sm:block bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-label-caps px-4 py-1.5 rounded-full font-bold">
+                    3 Items Available
+                </span>
+            </div>
+
+            <!-- Rolls Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Lacha Veg Roll -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80" alt="Lacha Veg Roll" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-green-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-green-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span> Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Lacha Veg Roll</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Crispy layered lacha paratha packed with spiced vegetable filling.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center w-full">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Price</span>
+                                    <span class="text-primary font-bold text-xl">₹40</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Lacha%20Veg%20Roll" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lacha Egg Roll -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=600&q=80" alt="Lacha Egg Roll" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-amber-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-amber-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span> Egg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Lacha Egg Roll</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Flaky lacha paratha cooked with fluffy egg coating & crunchy onions.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center w-full">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Price</span>
+                                    <span class="text-primary font-bold text-xl">₹50</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Lacha%20Egg%20Roll" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lacha Chicken Roll -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="images/lacha_roll_real.jpg" alt="Lacha Chicken Roll" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-red-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-red-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-red-500"></span> Non-Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Lacha Chicken Roll</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Crispy golden lacha roll stuffed with juicy spiced chicken tikka & sauce.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center w-full">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Price</span>
+                                    <span class="text-primary font-bold text-xl">₹80</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Lacha%20Chicken%20Roll" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORY 4: Fried Rice -->
+        <section id="cat-rice" class="space-y-8 scroll-mt-32">
+            <div class="flex items-center justify-between border-b border-primary/20 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                        <span class="material-symbols-outlined text-2xl">rice_bowl</span>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-sm text-2xl md:text-3xl text-white font-bold">Fried Rice</h2>
+                        <p class="text-xs text-on-surface-variant">Aromatic wok-fried Basmati rice with veg, paneer & chicken options</p>
+                    </div>
+                </div>
+                <span class="hidden sm:block bg-blue-500/10 text-blue-400 border border-blue-500/30 text-xs font-label-caps px-4 py-1.5 rounded-full font-bold">
+                    4 Items Available
+                </span>
+            </div>
+
+            <!-- Fried Rice Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Veg Fried Rice -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80" alt="Veg Fried Rice" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-green-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-green-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span> Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Veg Fried Rice</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Aromatic long-grain rice wok-tossed with finely chopped garden vegetables.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹60</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹70</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Veg%20Fried%20Rice" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paneer Fried Rice -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=600&q=80" alt="Paneer Fried Rice" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-green-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-green-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span> Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Paneer Fried Rice</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Rich fried rice tossed with golden paneer cubes and mild spices.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹60</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹100</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Paneer%20Fried%20Rice" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chicken Fried Rice -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80" alt="Chicken Fried Rice" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-red-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-red-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-red-500"></span> Non-Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Chicken Fried Rice</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Savory fried rice cooked with tender shredded chicken and egg drops.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹100</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹120</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chicken%20Fried%20Rice" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special Chicken Fried Rice -->
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/25 shadow-xl">
+                    <div class="relative h-56 overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=600&q=80" alt="Special Chicken Fried Rice" />
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span class="bg-black/80 backdrop-blur-md text-red-400 text-[11px] font-label-caps px-3 py-1 rounded-full uppercase border border-red-500/40 flex items-center gap-1.5 font-bold">
+                                <span class="w-2 h-2 rounded-full bg-red-500"></span> Non-Veg
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <h3 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Special Chicken Fried Rice</h3>
+                            <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Loaded double chicken fried rice with chef's special herbs & spices.</p>
+                        </div>
+                        <div>
+                            <div class="bg-surface-container-high/70 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/15 backdrop-blur-md">
+                                <div class="text-center flex-1 border-r border-primary/15">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                    <span class="text-primary font-bold text-lg">₹100</span>
+                                </div>
+                                <div class="text-center flex-1">
+                                    <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                    <span class="text-primary font-bold text-lg">₹150</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold shadow-md">
+                                    Zomato <span class="material-symbols-outlined text-sm">delivery_dining</span>
+                                </a>
+                                <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Special%20Chicken%20Fried%20Rice" target="_blank" class="bg-green-600 hover:bg-green-700 text-white shadow-md py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1 font-bold">
+                                    WhatsApp <span class="material-symbols-outlined text-sm">chat</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest w-full rounded-t-3xl border-t border-primary/10 py-12 px-6 text-center">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <div class="font-headline-sm text-2xl text-primary font-bold">Hunger World</div>
+            <p class="text-on-surface-variant text-xs">Lal Chowk, near Railway School, Choti Badalpura, Khagaul, Patna, Bihar 801105</p>
+            <p class="text-xs text-primary font-bold">+91 70042 65124 · Food is Love Language</p>
+            <div class="pt-4 text-xs text-on-surface-variant/60 border-t border-primary/10">
+                © 2024 Hunger World. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Bar (Call, Zomato, WhatsApp) -->
+    <div class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3">
+        <!-- Call Floating Button -->
+        <a href="tel:+917004265124" class="bg-primary hover:bg-amber-400 text-black w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform active:scale-95 group relative border border-primary/50">
+            <span class="material-symbols-outlined text-2xl font-bold">call</span>
+            <div class="absolute right-full mr-3 bg-black/90 text-primary border border-primary/40 px-3 py-1.5 rounded-lg font-bold text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">Call (+91 70042 65124)</div>
+        </a>
+        <!-- Zomato Floating Button -->
+        <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform active:scale-95 group relative">
+            <span class="material-symbols-outlined text-2xl">delivery_dining</span>
+            <div class="absolute right-full mr-3 bg-red-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">Order on Zomato</div>
+        </a>
+        <!-- WhatsApp Floating Button -->
+        <a href="https://wa.me/917004265124" target="_blank" class="bg-green-600 hover:bg-green-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform active:scale-95 group relative">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+            <div class="absolute right-full mr-3 bg-green-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">WhatsApp (+91 70042 65124)</div>
+        </a>
+    </div>
+
+</body>
+</html>

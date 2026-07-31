@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hunger World | Authentic Fast-Luxury Chinese & Rolls in Khagaul Patna</title>
+<meta name="description" content="Hunger World in Khagaul Patna offers authentic Chinese noodles, manchurian, chilli chicken, lacha rolls, momos, and fried rice. Serving Happiness, One Bite at a Time." />
+<meta property="og:title" content="Hunger World | Authentic Fast-Luxury Dining in Khagaul, Patna" />
+<meta property="og:description" content="Fresh Food. Great Taste. Memorable Moments. Order via Zomato & WhatsApp." />
+<meta property="og:type" content="restaurant" />
+
+<!-- Structured Data (SEO JSON-LD Schema) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Hunger World",
+  "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDdripdf_S-vD20CdbREItDohwNzmbFohx9tWTcklNlFOzUPgHtHTdQ0Dzt8eSm10gmbYB0vwYrju8BXDTlI8SI5xlBEbM0hbJuyB7pRy-yO--BWzV3f8p_gjSYf52ZwseyH8fSV20fvmMukOt-be3JA7pfpYnOkWyMAVy4yn6Es96L30erpxP9wyhsxb4M3rKW9L43EBR3KPxjiZffORcS5nlfERxnHikI39D7uf1hCPq_iCQlUrBZ",
+  "telephone": "+917004265124",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Lal Chowk, near Railway School, Choti Badalpura",
+    "addressLocality": "Khagaul, Patna",
+    "addressRegion": "Bihar",
+    "postalCode": "801105",
+    "addressCountry": "IN"
+  },
+  "priceRange": "₹1 - ₹200",
+  "servesCuisine": ["Chinese", "Fast Food", "Rolls", "Noodles"],
+  "openingHours": "Mo-Su 11:00-23:00"
+}
+</script>
+
+<!-- GSAP Animations CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@100..900&display=swap" rel="stylesheet"/>
+<style>
+        html, body {
+            scroll-behavior: smooth;
+            overflow-x: hidden !important;
+            max-width: 100vw !important;
+            width: 100% !important;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(26, 26, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border: 0.5px solid rgba(212, 175, 55, 0.25);
+        }
+        .glass-card:hover {
+            background: rgba(26, 26, 26, 0.95);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 1);
+        }
+        /* Skeleton Loading Shimmer */
+        .skeleton {
+            background: linear-gradient(90deg, #181818 25%, #282828 50%, #181818 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer 1.5s infinite;
+        }
+        @keyframes skeleton-shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.8s ease-out forwards;
+        }
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-auto-rows: 10px;
+        }
+        .masonry-item {
+            grid-row-end: span 26;
+        }
+        .masonry-item-tall {
+            grid-row-end: span 40;
+        }
+        #menu-container, #most-ordered-container {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            gap: 1.5rem !important;
+            scroll-behavior: smooth !important;
+            padding-bottom: 1.5rem !important;
+            padding-top: 0.5rem !important;
+            -webkit-overflow-scrolling: touch;
+        }
+        #menu-container .menu-card, #most-ordered-container .featured-card {
+            width: 320px !important;
+            min-width: 320px !important;
+            max-width: 320px !important;
+            flex: 0 0 320px !important;
+            scroll-snap-align: start;
+        }
+        @media (max-width: 640px) {
+            #menu-container .menu-card, #most-ordered-container .featured-card {
+                width: 280px !important;
+                min-width: 280px !important;
+                max-width: 280px !important;
+                flex: 0 0 280px !important;
+            }
+            body {
+                overflow-x: hidden;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#d4af37",
+                        "inverse-surface": "#eae1d4",
+                        "tertiary": "#bfcdff",
+                        "on-tertiary-fixed": "#00174b",
+                        "on-tertiary-fixed-variant": "#27438a",
+                        "on-tertiary": "#082b72",
+                        "tertiary-fixed-dim": "#b4c5ff",
+                        "on-primary-fixed-variant": "#574500",
+                        "primary-fixed": "#ffe088",
+                        "tertiary-fixed": "#dbe1ff",
+                        "on-primary": "#3c2f00",
+                        "primary-fixed-dim": "#e9c349",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#38342b",
+                        "on-surface-variant": "#d0c5af",
+                        "on-surface": "#eae1d4",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-background": "#eae1d4",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#2d2a21",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-primary-fixed": "#241a00",
+                        "tertiary-container": "#97b0ff",
+                        "on-tertiary-container": "#254188",
+                        "surface-bright": "#3d392f",
+                        "inverse-on-surface": "#343027",
+                        "surface-container-low": "#1f1b13",
+                        "surface-container": "#231f17",
+                        "background": "#16130b",
+                        "surface-dim": "#16130b",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-container-lowest": "#110e07",
+                        "on-secondary": "#313030",
+                        "primary": "#f2ca50",
+                        "outline-variant": "#4d4635",
+                        "outline": "#99907c",
+                        "secondary": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "surface": "#16130b",
+                        "error-container": "#93000a",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-primary-container": "#554300",
+                        "secondary-container": "#474746",
+                        "inverse-primary": "#735c00",
+                        "surface-tint": "#e9c349",
+                        "surface-container-highest": "#38342b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1440px",
+                        "margin-desktop": "80px",
+                        "section-gap": "120px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Montserrat"],
+                        "body-md": ["Montserrat"],
+                        "headline-sm": ["Playfair Display"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Montserrat"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.15em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.03em", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary">
+
+<!-- Top Luxury Gold Scroll Progress Bar -->
+<div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-amber-400 via-primary to-amber-500 z-[100] transition-all duration-75" style="width: 0%;"></div>
+
+<!-- Interactive Mouse Glow Effect Tracker -->
+<div id="mouse-glow" class="pointer-events-none fixed top-0 left-0 w-[400px] h-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[100px] z-30 transition-transform duration-300 ease-out hidden md:block"></div>
+
+<!-- TopNavBar Shell -->
+<nav class="fixed top-3 left-3 right-3 sm:top-5 sm:left-6 sm:right-6 border-[0.5px] border-primary/20 bg-background/90 backdrop-blur-xl shadow-[0_0_20px_rgba(212,175,55,0.15)] flex justify-between items-center px-4 sm:px-8 py-3 sm:py-4 z-50 rounded-xl">
+<div class="font-headline-md text-headline-md text-primary tracking-tighter">Hunger World</div>
+<div class="hidden md:flex gap-8 font-label-caps text-label-caps">
+<a class="nav-link text-primary border-b border-primary pb-1 transition-all" href="#home">Home</a>
+<a class="nav-link text-on-surface hover:text-primary transition-all pb-1" href="#menu">Menu</a>
+<a class="nav-link text-on-surface hover:text-primary transition-all pb-1" href="#about">About Us</a>
+<a class="nav-link text-on-surface hover:text-primary transition-all pb-1" href="#gallery">Gallery</a>
+<a class="nav-link text-on-surface hover:text-primary transition-all pb-1" href="#reviews">Reviews</a>
+<a class="nav-link text-on-surface hover:text-primary transition-all pb-1" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-3">
+<a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="hidden sm:flex bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg font-label-caps text-xs transition-all duration-300 active:scale-95 font-bold items-center gap-1.5 shadow-lg">
+    <span class="material-symbols-outlined text-base">delivery_dining</span> Zomato
+</a>
+<a href="https://wa.me/917004265124" target="_blank" class="hidden md:flex bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg font-label-caps text-xs transition-all duration-300 active:scale-95 font-bold shadow-lg items-center gap-1.5">
+    WhatsApp Order <span class="material-symbols-outlined text-base">chat</span>
+</a>
+<button id="mobile-menu-btn" class="md:hidden text-primary p-2 focus:outline-none" aria-label="Toggle Menu">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</nav>
+<div id="mobile-menu" class="hidden fixed top-20 left-3 right-3 sm:top-24 sm:left-6 sm:right-6 rounded-xl border-[0.5px] border-primary/20 bg-background/95 backdrop-blur-xl shadow-2xl p-6 flex-col gap-4 z-50 md:hidden font-label-caps text-label-caps">
+<a class="nav-link text-primary pb-2 border-b border-primary/20" href="#home">Home</a>
+<a class="nav-link text-on-surface hover:text-primary pb-2 border-b border-primary/20" href="#menu">Menu</a>
+<a class="nav-link text-on-surface hover:text-primary pb-2 border-b border-primary/20" href="#about">About Us</a>
+<a class="nav-link text-on-surface hover:text-primary pb-2 border-b border-primary/20" href="#gallery">Gallery</a>
+<a class="nav-link text-on-surface hover:text-primary pb-2 border-b border-primary/20" href="#reviews">Reviews</a>
+<a class="nav-link text-on-surface hover:text-primary pb-2 border-b border-primary/20" href="#contact">Contact</a>
+<div class="grid grid-cols-2 gap-3 mt-2">
+    <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 text-white px-4 py-3 rounded-lg font-label-caps text-xs text-center font-bold flex items-center justify-center gap-1">
+        Zomato Order
+    </a>
+    <a href="https://wa.me/917004265124" target="_blank" class="bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-lg font-label-caps text-xs text-center font-bold flex items-center justify-center gap-1">
+        WhatsApp Order
+    </a>
+</div>
+</div>
+<!-- Cinematic Hero -->
+<section id="home" class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-black/60 z-10"></div>
+<div class="w-full h-full bg-cover bg-center scale-110" data-alt="Cinematic high-angle shot of sizzling wok-fried noodles with steam rising, golden lighting, macro focus on ingredients like spring onions and sesame seeds. The background is a dark, moody professional kitchen with blurred chefs in motion. Elite culinary atmosphere with rich charcoal and warm amber color palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBLMqdO0Fq1sEk8_N5yENz9czvYNPhUBGqOLsVlyQRWO-00Mx5x3RHsAZHAJL9o6BPkGtwleMB1weyDWxrcEsFTb8B5J9_ZNIstS4vsfvmTlyILVLK0f-pll_pzkaJnbFOT-mXnrAW2amdtWOzALxRo2fZqJsbOdwlDks_YpDlffYaSRISmr-zcz9U1m-NrwQ7QInjasL70_pLFUhW8hAK43q58GxTy8uyXEqACHL0UPlxG4UMonG7E')"></div>
+</div>
+<div class="relative z-20 text-center px-margin-mobile md:px-0 max-w-4xl animate-fade-up">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6">
+                Experience the Taste You’ll <span class="text-primary">Never Forget</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 tracking-widest uppercase">
+                Chinese • Rolls • Momos • Fried Rice • Noodles • Fast Food
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+<a href="#menu" class="w-full sm:w-auto bg-primary text-on-primary font-label-caps text-label-caps px-8 py-4 rounded-lg hover:bg-primary-container transition-all flex items-center justify-center gap-2 font-bold shadow-lg">
+    Explore Menu <span class="material-symbols-outlined">restaurant_menu</span>
+</a>
+<a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-label-caps text-label-caps px-8 py-4 rounded-lg transition-all flex items-center justify-center gap-2 font-bold shadow-xl">
+    Order on Zomato <span class="material-symbols-outlined">delivery_dining</span>
+</a>
+<a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order" target="_blank" class="w-full sm:w-auto border border-primary text-primary font-label-caps text-label-caps px-8 py-4 rounded-lg hover:bg-primary hover:text-on-primary transition-all flex items-center justify-center gap-2 font-bold">
+    WhatsApp Order <span class="material-symbols-outlined">chat_bubble</span>
+</a>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 scroll-indicator text-primary flex flex-col items-center">
+<span class="font-label-caps text-[10px] mb-2">SCROLL</span>
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</div>
+</section>
+<!-- Why Choose Us -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Fresh Ingredients -->
+<div class="glass-card p-8 rounded-2xl transition-all duration-300 group">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">mobile_ticket</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-white mb-4">Fresh Ingredients</h3>
+<p class="text-on-surface-variant text-body-md">Hand-picked daily produce ensures every bite is a burst of natural flavor.</p>
+</div>
+<!-- Expert Chefs -->
+<div class="glass-card p-8 rounded-2xl transition-all duration-300 group">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">skillet</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-white mb-4">Expert Chefs</h3>
+<p class="text-on-surface-variant text-body-md">Our culinary masters blend tradition with modern techniques for perfection.</p>
+</div>
+<!-- Fast Service -->
+<div class="glass-card p-8 rounded-2xl transition-all duration-300 group">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">speed</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-white mb-4">Fast Service</h3>
+<p class="text-on-surface-variant text-body-md">We value your time as much as your taste, serving luxury at pace.</p>
+</div>
+<!-- Hygienic -->
+<div class="glass-card p-8 rounded-2xl transition-all duration-300 group">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">sanitizer</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-white mb-4">Hygienic</h3>
+<p class="text-on-surface-variant text-body-md">Zero compromise on cleanliness, following global safety standards.</p>
+</div>
+</section>
+
+<!-- Luxury Signature Menu Section -->
+<section id="menu" class="bg-black py-section-gap overflow-hidden relative">
+    
+    <!-- Section Title & Subtitle -->
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-10 text-center">
+        <span class="text-primary font-label-caps text-xs uppercase tracking-widest block mb-2 font-bold">Food Is Love Language</span>
+        <h2 class="font-display-lg-mobile md:font-display-lg text-4xl md:text-6xl text-white mb-4 font-bold tracking-tight">Our Signature <span class="text-primary">Menu</span></h2>
+        <p class="text-on-surface-variant max-w-2xl mx-auto text-sm md:text-base font-medium">Freshly Prepared • Affordable Prices • Authentic Taste</p>
+    </div>
+
+
+
+    <!-- MOST ORDERED (Spotlight Signature Section) -->
+    <div id="most-ordered-section" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-16 space-y-6">
+        <div class="flex items-center justify-between border-b border-primary/20 pb-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/40 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-2xl">star</span>
+                </div>
+                <div>
+                    <h3 class="font-headline-sm text-2xl text-white font-bold">Most Ordered</h3>
+                    <p class="text-xs text-on-surface-variant">Hunger World's Top 6 Customer Favorites</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="bg-primary/10 text-primary border border-primary/30 text-[11px] font-label-caps px-4 py-1.5 rounded-full font-bold uppercase tracking-wider">Top Sellers</span>
+                <!-- Slider Nav Arrows -->
+                <div class="flex items-center gap-2">
+                    <button id="most-ordered-left-btn" class="w-9 h-9 rounded-full bg-black/80 text-primary border border-primary/40 flex items-center justify-center hover:bg-primary hover:text-black transition-all shadow-lg cursor-pointer">
+                        <span class="material-symbols-outlined text-xl">chevron_left</span>
+                    </button>
+                    <button id="most-ordered-right-btn" class="w-9 h-9 rounded-full bg-black/80 text-primary border border-primary/40 flex items-center justify-center hover:bg-primary hover:text-black transition-all shadow-lg cursor-pointer">
+                        <span class="material-symbols-outlined text-xl">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Most Ordered 6 Featured Cards Single Line Slider -->
+        <div class="flex overflow-x-auto gap-6 pb-6 pt-2 px-2 scroll-smooth no-scrollbar" id="most-ordered-container">
+
+            <!-- Featured 1: Veg Noodles -->
+            <div class="featured-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/30 hover:border-primary shadow-2xl relative">
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=600&q=80" alt="Veg Noodles" />
+                    <div class="absolute top-3 left-3 flex gap-2">
+                        <span class="bg-black/80 backdrop-blur-md text-green-400 text-[10px] font-label-caps px-3 py-1 rounded-full uppercase border border-green-500/40 flex items-center gap-1 font-bold">
+                            <span class="w-2 h-2 rounded-full bg-green-500"></span> Veg
+                        </span>
+                        <span class="bg-gradient-to-r from-amber-500 to-primary text-black text-[10px] font-label-caps px-3 py-1 rounded-full uppercase font-bold shadow-lg">
+                            ⭐ Chef's Special
+                        </span>
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col justify-between flex-1">
+                    <div>
+                        <h4 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Veg Noodles</h4>
+                        <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Fresh veggies wok-tossed with Hakka noodles and savory soy sauces.</p>
+                    </div>
+                    <div>
+                        <div class="bg-surface-container-high/80 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/20 backdrop-blur-md">
+                            <div class="text-center flex-1 border-r border-primary/20">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                <span class="text-primary font-bold text-lg">₹30</span>
+                            </div>
+                            <div class="text-center flex-1">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                <span class="text-primary font-bold text-lg">₹60</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Veg%20Noodles" target="_blank" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">chat</span> WhatsApp
+                            </a>
+                            <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm">delivery_dining</span> Zomato
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured 2: Chicken Fried Rice -->
+            <div class="featured-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/30 hover:border-primary shadow-2xl relative">
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600&q=80" alt="Chicken Fried Rice" />
+                    <div class="absolute top-3 left-3 flex gap-2">
+                        <span class="bg-black/80 backdrop-blur-md text-red-400 text-[10px] font-label-caps px-3 py-1 rounded-full uppercase border border-red-500/40 flex items-center gap-1 font-bold">
+                            <span class="w-2 h-2 rounded-full bg-red-500"></span> Non-Veg
+                        </span>
+                        <span class="bg-gradient-to-r from-amber-500 to-primary text-black text-[10px] font-label-caps px-3 py-1 rounded-full uppercase font-bold shadow-lg">
+                            🔥 Best Seller
+                        </span>
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col justify-between flex-1">
+                    <div>
+                        <h4 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Chicken Fried Rice</h4>
+                        <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Savory fried rice cooked with tender shredded chicken and egg drops.</p>
+                    </div>
+                    <div>
+                        <div class="bg-surface-container-high/80 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/20 backdrop-blur-md">
+                            <div class="text-center flex-1 border-r border-primary/20">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                <span class="text-primary font-bold text-lg">₹100</span>
+                            </div>
+                            <div class="text-center flex-1">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                <span class="text-primary font-bold text-lg">₹120</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chicken%20Fried%20Rice" target="_blank" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">chat</span> WhatsApp
+                            </a>
+                            <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm">delivery_dining</span> Zomato
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured 3: Chilli Chicken Boneless -->
+            <div class="featured-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/30 hover:border-primary shadow-2xl relative">
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="images/chilli_chicken.jpg" alt="Chilli Chicken Boneless" />
+                    <div class="absolute top-3 left-3 flex gap-2">
+                        <span class="bg-black/80 backdrop-blur-md text-red-400 text-[10px] font-label-caps px-3 py-1 rounded-full uppercase border border-red-500/40 flex items-center gap-1 font-bold">
+                            <span class="w-2 h-2 rounded-full bg-red-500"></span> Non-Veg
+                        </span>
+                        <span class="bg-gradient-to-r from-amber-500 to-primary text-black text-[10px] font-label-caps px-3 py-1 rounded-full uppercase font-bold shadow-lg">
+                            ❤️ Customer Favorite
+                        </span>
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col justify-between flex-1">
+                    <div>
+                        <h4 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Chilli Chicken (Boneless)</h4>
+                        <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Juicy boneless chicken cubes tossed with bell peppers and dark soy glaze.</p>
+                    </div>
+                    <div>
+                        <div class="bg-surface-container-high/80 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/20 backdrop-blur-md">
+                            <div class="text-center flex-1 border-r border-primary/20">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                <span class="text-primary font-bold text-lg">₹80</span>
+                            </div>
+                            <div class="text-center flex-1">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                <span class="text-primary font-bold text-lg">₹160</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chilli%20Chicken%20Boneless" target="_blank" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">chat</span> WhatsApp
+                            </a>
+                            <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm">delivery_dining</span> Zomato
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured 4: Veg Manchurian -->
+            <div class="featured-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/30 hover:border-primary shadow-2xl relative">
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=600&q=80" alt="Veg Manchurian" />
+                    <div class="absolute top-3 left-3 flex gap-2">
+                        <span class="bg-black/80 backdrop-blur-md text-green-400 text-[10px] font-label-caps px-3 py-1 rounded-full uppercase border border-green-500/40 flex items-center gap-1 font-bold">
+                            <span class="w-2 h-2 rounded-full bg-green-500"></span> Veg
+                        </span>
+                        <span class="bg-gradient-to-r from-amber-500 to-primary text-black text-[10px] font-label-caps px-3 py-1 rounded-full uppercase font-bold shadow-lg">
+                            ✨ Popular
+                        </span>
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col justify-between flex-1">
+                    <div>
+                        <h4 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Veg Manchurian</h4>
+                        <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Deep fried vegetable balls tossed in sweet & spicy soy garlic gravy.</p>
+                    </div>
+                    <div>
+                        <div class="bg-surface-container-high/80 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/20 backdrop-blur-md">
+                            <div class="text-center flex-1 border-r border-primary/20">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                <span class="text-primary font-bold text-lg">₹40</span>
+                            </div>
+                            <div class="text-center flex-1">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                <span class="text-primary font-bold text-lg">₹80</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Veg%20Manchurian" target="_blank" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">chat</span> WhatsApp
+                            </a>
+                            <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm">delivery_dining</span> Zomato
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured 5: Lacha Chicken Roll -->
+            <div class="featured-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/30 hover:border-primary shadow-2xl relative">
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="images/lacha_roll_real.jpg" alt="Lacha Chicken Roll" />
+                    <div class="absolute top-3 left-3 flex gap-2">
+                        <span class="bg-black/80 backdrop-blur-md text-red-400 text-[10px] font-label-caps px-3 py-1 rounded-full uppercase border border-red-500/40 flex items-center gap-1 font-bold">
+                            <span class="w-2 h-2 rounded-full bg-red-500"></span> Non-Veg
+                        </span>
+                        <span class="bg-gradient-to-r from-amber-500 to-primary text-black text-[10px] font-label-caps px-3 py-1 rounded-full uppercase font-bold shadow-lg">
+                            🌯 House Favorite
+                        </span>
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col justify-between flex-1">
+                    <div>
+                        <h4 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Lacha Chicken Roll</h4>
+                        <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Crispy golden lacha roll stuffed with juicy spiced chicken tikka & sauce.</p>
+                    </div>
+                    <div>
+                        <div class="bg-surface-container-high/80 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/20 backdrop-blur-md">
+                            <div class="text-center w-full">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Price</span>
+                                <span class="text-primary font-bold text-xl">₹80</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Lacha%20Chicken%20Roll" target="_blank" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">chat</span> WhatsApp
+                            </a>
+                            <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm">delivery_dining</span> Zomato
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured 6: Paneer Chilli -->
+            <div class="featured-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-500 group hover:-translate-y-2 border border-primary/30 hover:border-primary shadow-2xl relative">
+                <div class="relative h-56 overflow-hidden">
+                    <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80" alt="Paneer Chilli" />
+                    <div class="absolute top-3 left-3 flex gap-2">
+                        <span class="bg-black/80 backdrop-blur-md text-green-400 text-[10px] font-label-caps px-3 py-1 rounded-full uppercase border border-green-500/40 flex items-center gap-1 font-bold">
+                            <span class="w-2 h-2 rounded-full bg-green-500"></span> Veg
+                        </span>
+                        <span class="bg-gradient-to-r from-amber-500 to-primary text-black text-[10px] font-label-caps px-3 py-1 rounded-full uppercase font-bold shadow-lg">
+                            🥇 Top Pick
+                        </span>
+                    </div>
+                </div>
+                <div class="p-6 flex flex-col justify-between flex-1">
+                    <div>
+                        <h4 class="font-headline-sm text-xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Paneer Chilli</h4>
+                        <p class="text-xs text-on-surface-variant mb-6 line-clamp-2">Golden fried paneer cubes coated with fiery chilli soy garlic sauce.</p>
+                    </div>
+                    <div>
+                        <div class="bg-surface-container-high/80 rounded-2xl p-3 mb-5 flex justify-between items-center border border-primary/20 backdrop-blur-md">
+                            <div class="text-center flex-1 border-r border-primary/20">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Half</span>
+                                <span class="text-primary font-bold text-lg">₹80</span>
+                            </div>
+                            <div class="text-center flex-1">
+                                <span class="text-[10px] text-on-surface-variant uppercase font-label-caps tracking-wider block mb-0.5">Full</span>
+                                <span class="text-primary font-bold text-lg">₹160</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Paneer%20Chilli" target="_blank" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">chat</span> WhatsApp
+                            </a>
+                            <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-xl transition-all font-label-caps text-xs flex items-center justify-center gap-1.5 font-bold shadow-md">
+                                <span class="material-symbols-outlined text-sm">delivery_dining</span> Zomato
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <!-- BOTTOM ACTION BUTTONS (PROFESSIONAL MEDIUM SIZE) -->
+    <div class="mt-12 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="menu.html" id="view-complete-menu-btn" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-amber-500 via-primary to-amber-500 text-black font-label-caps text-sm md:text-base px-8 md:px-10 py-3.5 md:py-4 rounded-2xl hover:scale-105 transition-all shadow-[0_0_25px_rgba(212,175,55,0.4)] active:scale-95 cursor-pointer font-bold uppercase tracking-wider">
+            <span>📖 View Complete Menu</span>
+            <span class="material-symbols-outlined text-xl">arrow_forward</span>
+        </a>
+        <a href="images/official_menu_board.jpg" target="_blank" class="inline-flex items-center gap-2 border border-red-500/50 text-red-400 hover:bg-red-600 hover:text-white hover:border-red-600 font-label-caps text-sm md:text-base px-8 md:px-9 py-3.5 md:py-4 rounded-2xl transition-all font-bold uppercase tracking-wider backdrop-blur-md shadow-md hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] cursor-pointer">
+            <span class="material-symbols-outlined text-lg">image</span>
+            <span>Official Menu Card</span>
+        </a>
+    </div>
+
+
+
+</section>
+<!-- About Section -->
+<section id="about" class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap flex flex-col md:flex-row items-center gap-20">
+<div class="flex-1 space-y-8">
+<span class="text-primary font-label-caps text-label-caps uppercase tracking-widest">Our Legacy</span>
+            <h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-6">Serving Happiness, <span class="text-primary italic font-normal">One Bite</span> at a Time</h2>
+            <p class="text-body-lg text-on-surface-variant leading-relaxed">
+                At Hunger World, we serve fresh, delicious food made with quality ingredients and authentic flavors. From sizzling noodles and spicy chilli chicken to crispy rolls, momos, and flavorful fried rice, every dish is prepared with care.
+            </p>
+            <p class="text-body-md text-on-surface-variant leading-relaxed">
+                Our goal is to provide great taste, excellent hygiene, and fast service at affordable prices. Whether you're dining with family, meeting friends, or grabbing a quick bite, we strive to make every visit enjoyable and memorable.
+            </p>
+            <p class="text-primary font-bold text-base md:text-lg font-label-caps tracking-wide pt-3 border-t border-primary/20 flex items-center gap-2">
+                <span class="material-symbols-outlined text-xl">verified</span>
+                Fresh Food. Great Taste. Memorable Moments.
+            </p>
+        <!-- Professional Medium Stats Showcase Grid -->
+        <div class="grid grid-cols-3 gap-4 pt-6">
+            <div class="glass-card p-4 rounded-2xl border border-primary/20 text-center hover:border-primary/50 transition-all shadow-lg">
+                <div class="text-2xl md:text-3xl text-primary font-bold font-headline-sm mb-1">5k+</div>
+                <div class="font-label-caps text-[11px] md:text-xs text-on-surface-variant uppercase tracking-wider font-bold">Happy Customers</div>
+            </div>
+            <div class="glass-card p-4 rounded-2xl border border-primary/20 text-center hover:border-primary/50 transition-all shadow-lg">
+                <div class="text-2xl md:text-3xl text-primary font-bold font-headline-sm mb-1">16+</div>
+                <div class="font-label-caps text-[11px] md:text-xs text-on-surface-variant uppercase tracking-wider font-bold">Signature Dishes</div>
+            </div>
+            <div class="glass-card p-4 rounded-2xl border border-primary/20 text-center hover:border-primary/50 transition-all shadow-lg">
+                <div class="text-2xl md:text-3xl text-primary font-bold font-headline-sm mb-1">4.9 ★</div>
+                <div class="font-label-caps text-[11px] md:text-xs text-on-surface-variant uppercase tracking-wider font-bold">Avg. Rating</div>
+            </div>
+        </div>
+</div>
+<div class="flex-1 relative">
+<div class="relative rounded-3xl overflow-hidden border-[0.5px] border-primary/30 z-10">
+<img class="w-full h-[600px] object-cover" data-alt="A professional chef in a black uniform with gold embroidery, skillfully tossing vegetables in a flaming wok. Action shot with glowing embers, dark background, cinematic motion blur, and sophisticated lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdripdf_S-vD20CdbREItDohwNzmbFohx9tWTcklNlFOzUPgHtHTdQ0Dzt8eSm10gmbYB0vwYrju8BXDTlI8SI5xlBEbM0hbJuyB7pRy-yO--BWzV3f8p_gjSYf52ZwseyH8fSV20fvmMukOt-be3JA7pfpYnOkWyMAVy4yn6Es96L30erpxP9wyhsxb4M3rKW9L43EBR3KPxjiZffORcS5nlfERxnHikI39D7uf1hCPq_iCQlUrBZ"/>
+</div>
+<!-- Decorative Glow -->
+<div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/20 rounded-full blur-[100px] z-0"></div>
+</div>
+</section>
+<!-- Food Gallery (Real Hunger World Pictures) -->
+<section id="gallery" class="bg-surface-container-lowest py-section-gap border-t border-primary/10">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+        <div class="text-center mb-16">
+            <span class="text-primary font-label-caps text-xs uppercase tracking-widest block mb-2 font-bold">Real Moments & Fresh Flavors</span>
+            <h2 class="font-display-lg-mobile md:font-display-lg text-white mb-4">Hunger World <span class="text-primary">Live Gallery</span></h2>
+            <p class="text-on-surface-variant max-w-xl mx-auto text-body-md">Step inside our kitchen counter at Lal Chowk, Khagaul Patna and see our real signature dishes being prepared fresh.</p>
+        </div>
+
+        <!-- Professional Responsive Gallery Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Card 1: Cart Night (Large Featured Card) -->
+            <div class="md:col-span-2 relative rounded-3xl overflow-hidden group border border-primary/30 shadow-2xl h-[380px] md:h-[450px]">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="images/cart_night.jpg" alt="Hunger World Night Counter" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-8 flex flex-col justify-between">
+                    <div class="flex justify-between items-start">
+                        <span class="bg-primary/90 text-on-primary font-label-caps text-[11px] px-4 py-1.5 rounded-full uppercase font-bold tracking-wider shadow-lg">
+                            Live Counter
+                        </span>
+                        <span class="bg-black/70 backdrop-blur-md text-primary border border-primary/30 font-label-caps text-[10px] px-3 py-1 rounded-full uppercase">
+                            Khagaul, Patna
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="font-headline-sm text-2xl md:text-3xl text-white font-bold mb-2 group-hover:text-primary transition-colors">Hunger World Illuminated Food Cart</h3>
+                        <p class="text-on-surface-variant text-sm max-w-lg">Our glowing signature food counter at Lal Chowk, near Railway School, Choti Badalpura, Khagaul Patna.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Chef Counter -->
+            <div class="relative rounded-3xl overflow-hidden group border border-primary/30 shadow-2xl h-[380px] md:h-[450px]">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="images/chef_counter_real.jpg" alt="Our Chef at Counter" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-primary/90 text-on-primary font-label-caps text-[11px] px-4 py-1.5 rounded-full uppercase font-bold tracking-wider shadow-lg">
+                            Our Kitchen Team
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="font-headline-sm text-xl text-white font-bold mb-1 group-hover:text-primary transition-colors">Master Chef at Work</h3>
+                        <p class="text-on-surface-variant text-xs">Serving piping hot, fresh Chinese dishes with a smile every evening.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Wok Noodles Plate -->
+            <div class="relative rounded-3xl overflow-hidden group border border-primary/30 shadow-2xl h-[320px]">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="images/noodles_real.jpg" alt="Sizzling Wok Noodles" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-black/70 backdrop-blur-md text-green-400 border border-green-500/30 font-label-caps text-[10px] px-3 py-1 rounded-full uppercase font-bold">
+                            Signature Noodles
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="font-headline-sm text-xl text-white font-bold mb-1 group-hover:text-primary transition-colors">Sizzling Wok Hakka Noodles</h3>
+                        <p class="text-on-surface-variant text-xs">Loaded with fresh coriander, crisp bell peppers & spicy soy glaze.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Chilli Momo Gravy -->
+            <div class="relative rounded-3xl overflow-hidden group border border-primary/30 shadow-2xl h-[320px]">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="images/chilli_momo_real.jpg" alt="Spicy Chilli Momo Gravy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-black/70 backdrop-blur-md text-red-400 border border-red-500/30 font-label-caps text-[10px] px-3 py-1 rounded-full uppercase font-bold">
+                            Chilli Gravy Special
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="font-headline-sm text-xl text-white font-bold mb-1 group-hover:text-primary transition-colors">Spicy Chilli Gravy Momo</h3>
+                        <p class="text-on-surface-variant text-xs">Steamed momos tossed in rich, fiery dark chilli garlic gravy.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Lacha Roll Platter -->
+            <div class="relative rounded-3xl overflow-hidden group border border-primary/30 shadow-2xl h-[320px]">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="images/lacha_roll_real.jpg" alt="Lacha Roll Platter" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-black/70 backdrop-blur-md text-amber-400 border border-amber-500/30 font-label-caps text-[10px] px-3 py-1 rounded-full uppercase font-bold">
+                            Lacha Roll Art
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="font-headline-sm text-xl text-white font-bold mb-1 group-hover:text-primary transition-colors">Lacha Roll Platter & Sauce Art</h3>
+                        <p class="text-on-surface-variant text-xs">Flaky layered lacha roll served with sliced onions & fresh sauces.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Special Offer Banner -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<div class="relative bg-surface-container-high rounded-[40px] overflow-hidden border border-primary/20 p-12 md:p-24 text-center">
+<div class="absolute inset-0 z-0 opacity-20" data-alt="Subtle geometric pattern inspired by Asian architecture, gold lines on black background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbj69BnQeC74dkqdyGttsSoJ9qP6GkOc-pqCo8iyOZ2M3sgY6FnZ2fTX-FeMsRI_ryCc0FcAe0v-CqpaeUWK70Y6W9ssquyUcE6Io0lDiachswNxhaX00VOStJvHbJfYHwBYlpz3gDz4vqg8QWHxS_-Rn6f2JHQa58NXr_CaBmPB_f4Xpn5jH78t6k5fMg1uTh8pW6gVgjbt2fqNmSRlkhzCZhLAbDWNedgSZjWzQtN8KhTfKt78cN')"></div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="bg-primary text-on-primary font-bold px-8 py-3 rounded-full mb-8 animate-pulse">
+                    LIMITED TIME OFFER
+                </div>
+<h2 class="font-display-lg text-white mb-6">Enjoy 20% OFF</h2>
+<p class="font-body-lg text-on-surface-variant mb-12 max-w-xl">Use code <span class="text-primary font-bold">HUNGER20</span> on your first order via WhatsApp. Valid for all signature dishes.</p>
+<div class="flex gap-8 mb-12" id="countdown">
+<div class="text-center">
+<div class="text-4xl font-headline-md text-white">08</div>
+<div class="font-label-caps text-[10px] text-primary">HOURS</div>
+</div>
+<div class="text-4xl text-primary">:</div>
+<div class="text-center">
+<div class="text-4xl font-headline-md text-white">45</div>
+<div class="font-label-caps text-[10px] text-primary">MINS</div>
+</div>
+<div class="text-4xl text-primary">:</div>
+<div class="text-center">
+<div class="text-4xl font-headline-md text-white">12</div>
+<div class="font-label-caps text-[10px] text-primary">SECS</div>
+</div>
+</div>
+<a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20claim%2020%25%20OFF%20using%20code%20HUNGER20" target="_blank" class="bg-primary text-on-primary font-label-caps px-12 py-5 rounded-xl hover:scale-105 transition-transform font-bold shadow-xl inline-block">Claim Offer Now</a>
+</div>
+</div>
+</section>
+<!-- Customer Reviews Section -->
+<section id="reviews" class="bg-surface-container-lowest py-section-gap overflow-hidden border-t border-primary/10">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+    <!-- Header with 4.8 Google Rating Badge -->
+    <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 px-5 py-2 rounded-full mb-4">
+            <span class="text-primary font-bold text-sm">4.8</span>
+            <div class="flex text-amber-400 text-xs">
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+            </div>
+            <span class="text-on-surface-variant text-xs font-label-caps ml-1">· 81 Google Reviews</span>
+        </div>
+        <h2 class="font-display-lg-mobile md:font-display-lg text-white mb-4">What Our Guests <span class="text-primary">Say</span></h2>
+        <p class="text-on-surface-variant max-w-xl mx-auto text-body-md">Real customer reviews from Hunger World, Khagaul, Patna.</p>
+    </div>
+
+    <!-- Reviews Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Review 1: Aditya Kumar -->
+        <div class="glass-card p-8 rounded-3xl border border-primary/20 hover:border-primary transition-all duration-300 flex flex-col justify-between group shadow-xl">
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-primary text-black font-bold text-lg flex items-center justify-center shadow-lg">
+                            A
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-base">Aditya Kumar</h4>
+                            <span class="text-xs text-on-surface-variant">1 review · a month ago</span>
+                        </div>
+                    </div>
+                    <div class="flex text-amber-400">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                </div>
+                <p class="text-on-surface-variant text-body-md italic mb-6">
+                    "The food was delicious, fresh, and full of flavor. The ingredients tasted high-quality, and the presentation was excellent. The portion size was satisfying, and the service was quick. Overall, a great dining experience. I would definitely recommend it and visit again!"
+                </p>
+            </div>
+            <div class="bg-surface-container-high/70 p-3.5 rounded-2xl border border-primary/15 flex justify-around text-xs text-primary font-label-caps backdrop-blur-md">
+                <span>Food: 5/5</span>
+                <span>•</span>
+                <span>Service: 5/5</span>
+                <span>•</span>
+                <span>Atmosphere: 5/5</span>
+            </div>
+        </div>
+
+        <!-- Review 2: Himanshu Kumar Singh -->
+        <div class="glass-card p-8 rounded-3xl border border-primary/20 hover:border-primary transition-all duration-300 flex flex-col justify-between group shadow-xl">
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-amber-600 text-black font-bold text-lg flex items-center justify-center shadow-lg">
+                            H
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-base">Himanshu Kumar Singh</h4>
+                            <span class="text-xs text-on-surface-variant">8 reviews · 5 months ago</span>
+                        </div>
+                    </div>
+                    <div class="flex text-amber-400">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                </div>
+                <p class="text-on-surface-variant text-body-md italic mb-6">
+                    "Hello is so sweet and attended each and every customer very politely and in taste I can't say in khagaul it's one of best it's my 2nd time over hunger world Cart"
+                </p>
+            </div>
+            <div class="bg-surface-container-high/70 p-3.5 rounded-2xl border border-primary/15 flex justify-around text-xs text-primary font-label-caps backdrop-blur-md">
+                <span>Food: 5/5</span>
+                <span>•</span>
+                <span>Service: 5/5</span>
+                <span>•</span>
+                <span>Atmosphere: 5/5</span>
+            </div>
+        </div>
+
+        <!-- Review 3: Swet Prakash -->
+        <div class="glass-card p-8 rounded-3xl border border-primary/20 hover:border-primary transition-all duration-300 flex flex-col justify-between group shadow-xl">
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-600 to-yellow-500 text-black font-bold text-lg flex items-center justify-center shadow-lg">
+                            S
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-base">Swet Prakash</h4>
+                            <span class="text-xs text-on-surface-variant">1 review · 5 months ago</span>
+                        </div>
+                    </div>
+                    <div class="flex text-amber-400">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                    </div>
+                </div>
+                <p class="text-on-surface-variant text-body-md italic mb-6">
+                    "If you're looking for delicious food at a reasonable price, this place is definitely worth checking out. Highly recommended!"
+                </p>
+            </div>
+            <div class="bg-surface-container-high/70 p-3.5 rounded-2xl border border-primary/15 flex justify-around text-xs text-primary font-label-caps backdrop-blur-md">
+                <span>Dinner · ₹1–200</span>
+                <span>•</span>
+                <span>Food: 5/5</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- Contact & Location Section -->
+<section id="contact" class="bg-surface-container-low py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<div>
+    <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 px-4 py-1.5 rounded-full mb-4">
+        <span class="material-symbols-outlined text-primary text-sm">star</span>
+        <span class="text-primary font-bold text-xs">4.8 Rating · 81 Reviews</span>
+    </div>
+    <h2 class="font-headline-md text-3xl md:text-4xl text-white mb-6 font-bold">Visit Hunger World</h2>
+    <div class="space-y-5">
+        <div class="flex items-start gap-4">
+            <span class="material-symbols-outlined text-primary text-2xl mt-1">location_on</span>
+            <div>
+                <span class="text-xs text-primary font-label-caps uppercase tracking-wider block mb-1">Our Address</span>
+                <p class="text-body-md text-on-surface-variant leading-relaxed">
+                    Lal Chowk, near Railway School, Choti Badalpura,<br/>
+                    Khagaul, Patna, Bihar - 801105
+                </p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary text-2xl">call</span>
+            <div>
+                <span class="text-xs text-primary font-label-caps uppercase tracking-wider block mb-0.5">Phone & Contact</span>
+                <p class="text-body-md text-on-surface-variant font-bold text-white">+91 70042 65124</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-primary text-2xl">payments</span>
+            <div>
+                <span class="text-xs text-primary font-label-caps uppercase tracking-wider block mb-0.5">Average Cost</span>
+                <p class="text-body-md text-on-surface-variant">₹1–200 per person</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="flex flex-wrap gap-4">
+    <a href="https://www.google.com/maps/search/?api=1&query=Hunger+World+Lal+Chowk+near+Railway+School+Choti+Badalpura+Khagaul+Patna+Bihar+801105" target="_blank" class="bg-primary text-on-primary font-label-caps text-xs px-6 py-3.5 rounded-xl font-bold hover:scale-105 transition-transform flex items-center gap-2 shadow-lg">
+        Open in Google Maps <span class="material-symbols-outlined text-base">map</span>
+    </a>
+    <a href="https://wa.me/917004265124" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-label-caps text-xs px-6 py-3.5 rounded-xl font-bold transition-all flex items-center gap-2 shadow-lg hover:scale-105">
+        WhatsApp Order <span class="material-symbols-outlined text-base">chat</span>
+    </a>
+</div>
+</div>
+<!-- Clickable Google Map Container -->
+<a href="https://www.google.com/maps/search/?api=1&query=Hunger+World+Lal+Chowk+near+Railway+School+Choti+Badalpura+Khagaul+Patna+Bihar+801105" target="_blank" class="h-[420px] rounded-3xl overflow-hidden border border-primary/30 shadow-2xl relative group cursor-pointer block">
+    <iframe class="w-full h-full border-0 grayscale invert opacity-85 group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-500 pointer-events-none" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14392.213904944208!2d85.03450000000001!3d25.5781!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed57c0e0000001%3A0x0!2zMjXCsDM0JzQxLjIiTiA4NcKwMDInMDQuMiJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    
+    <!-- Floating Overlay Badge to Open Google Maps -->
+    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all flex items-center justify-center">
+        <div class="bg-black/85 backdrop-blur-md border border-primary/50 text-white px-6 py-3.5 rounded-2xl flex items-center gap-3 shadow-2xl group-hover:scale-110 group-hover:border-primary transition-all">
+            <span class="material-symbols-outlined text-primary text-2xl animate-bounce">location_on</span>
+            <div class="text-left">
+                <span class="text-white font-bold text-sm block">Click to Open Google Maps</span>
+                <span class="text-xs text-primary font-label-caps uppercase tracking-wider">Lal Chowk, Khagaul Patna</span>
+            </div>
+            <span class="material-symbols-outlined text-primary text-lg">open_in_new</span>
+        </div>
+    </div>
+</a>
+</div>
+</section>
+
+<!-- Luxury Ultra-Professional Footer Section -->
+<footer class="bg-black w-full border-t border-primary/20 pt-16 pb-8 text-on-surface">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+        
+        <!-- 4-Column Professional Footer Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-16 border-b border-primary/15">
+            
+            <!-- Column 1: Brand & Tagline -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 text-primary font-headline-sm text-2xl font-bold">
+                    <span class="material-symbols-outlined text-3xl">restaurant</span>
+                    <span>Hunger World</span>
+                </div>
+                <p class="text-on-surface-variant text-sm leading-relaxed">
+                    Redefining fast-luxury dining with authentic street-style Chinese & rolls in Khagaul, Patna.
+                </p>
+                <div class="pt-2 flex items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5 bg-green-500/10 text-green-400 border border-green-500/30 text-xs px-3 py-1 rounded-full font-bold">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Open Now (11 AM - 11 PM)
+                    </span>
+                </div>
+            </div>
+
+            <!-- Column 2: Navigation Links (Navbar Mirror) -->
+            <div class="space-y-4">
+                <h4 class="text-primary font-bold text-sm uppercase tracking-wider font-label-caps flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base">navigation</span> Quick Navigation
+                </h4>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a href="#home" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2"><span class="text-primary text-xs">▸</span> Home</a></li>
+                    <li><a href="#menu" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2"><span class="text-primary text-xs">▸</span> Signature Menu</a></li>
+                    <li><a href="menu.html" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2"><span class="text-primary text-xs">▸</span> Complete Categorized Menu</a></li>
+                    <li><a href="#about" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2"><span class="text-primary text-xs">▸</span> About Us</a></li>
+                    <li><a href="#gallery" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2"><span class="text-primary text-xs">▸</span> Live Gallery</a></li>
+                    <li><a href="#reviews" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2"><span class="text-primary text-xs">▸</span> Reviews</a></li>
+                    <li><a href="#contact" class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2"><span class="text-primary text-xs">▸</span> Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Location & Contact Info -->
+            <div class="space-y-4">
+                <h4 class="text-primary font-bold text-sm uppercase tracking-wider font-label-caps flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base">location_on</span> Visit Store
+                </h4>
+                <div class="space-y-3 text-sm text-on-surface-variant">
+                    <p class="leading-snug">
+                        <strong class="text-white block mb-0.5">Hunger World Restaurant</strong>
+                        Lal Chowk, near Railway School, Choti Badalpura, Khagaul, Patna, Bihar - 801105
+                    </p>
+                    <p class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-base">call</span>
+                        <a href="tel:+917004265124" class="text-white font-bold hover:text-primary transition-colors">+91 70042 65124</a>
+                    </p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Hunger+World+Lal+Chowk+near+Railway+School+Choti+Badalpura+Khagaul+Patna+Bihar+801105" target="_blank" class="inline-flex items-center gap-1.5 text-xs text-primary font-bold hover:underline pt-1">
+                        Open in Google Maps <span class="material-symbols-outlined text-xs">open_in_new</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Column 4: Order Online Direct CTAs -->
+            <div class="space-y-4">
+                <h4 class="text-primary font-bold text-sm uppercase tracking-wider font-label-caps flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base">shopping_bag</span> Fast Online Order
+                </h4>
+                <p class="text-xs text-on-surface-variant">Get fresh hot meals delivered directly to your doorstep in Khagaul & Patna.</p>
+                <div class="space-y-3">
+                    <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="w-full bg-red-600 hover:bg-red-700 text-white font-label-caps text-xs py-3 px-5 rounded-xl transition-all font-bold flex items-center justify-center gap-2 shadow-lg hover:scale-102">
+                        <span class="material-symbols-outlined text-base">delivery_dining</span> Order on Zomato
+                    </a>
+                    <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20place%20an%20order" target="_blank" class="w-full bg-green-600 hover:bg-green-700 text-white font-label-caps text-xs py-3 px-5 rounded-xl transition-all font-bold flex items-center justify-center gap-2 shadow-lg hover:scale-102">
+                        <span class="material-symbols-outlined text-base">chat</span> WhatsApp Order (+91 70042 65124)
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Copyright & Back to Top Row -->
+        <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-on-surface-variant">
+            <p>© 2026 Hunger World. Food Is Love Language. All rights reserved.</p>
+            <a href="#home" class="text-primary hover:underline font-bold flex items-center gap-1">
+                Back to Top <span class="material-symbols-outlined text-sm">arrow_upward</span>
+            </a>
+        </div>
+
+    </div>
+</footer>
+
+<!-- Floating Action Bar (Call, Zomato, WhatsApp) -->
+<div class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3">
+    <!-- Call Floating Button -->
+    <a href="tel:+917004265124" class="bg-primary hover:bg-amber-400 text-black w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform active:scale-95 group relative border border-primary/50">
+        <span class="material-symbols-outlined text-2xl font-bold">call</span>
+        <div class="absolute right-full mr-3 bg-black/90 text-primary border border-primary/40 px-3 py-1.5 rounded-lg font-bold text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">Call (+91 70042 65124)</div>
+    </a>
+    <!-- Zomato Floating Button -->
+    <a href="https://zomato.onelink.me/xqzv/xglyfczd" target="_blank" class="bg-red-600 hover:bg-red-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform active:scale-95 group relative">
+        <span class="material-symbols-outlined text-2xl">delivery_dining</span>
+        <div class="absolute right-full mr-3 bg-red-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">Order on Zomato</div>
+    </a>
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/917004265124" target="_blank" class="bg-green-600 hover:bg-green-700 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform active:scale-95 group relative">
+        <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+        <div class="absolute right-full mr-3 bg-green-600 text-white px-3 py-1.5 rounded-lg font-bold text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity shadow-lg">WhatsApp (+91 70042 65124)</div>
+    </a>
+</div>
+
+<script>
+        // GSAP ScrollTrigger Animations
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.from('#home h1', { duration: 1, y: 50, opacity: 0, ease: 'power3.out' });
+
+            gsap.utils.toArray('section').forEach(section => {
+                gsap.from(section, {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: 'top 85%',
+                        toggleActions: 'play none none none'
+                    },
+                    opacity: 0,
+                    y: 35,
+                    duration: 0.8,
+                    ease: 'power2.out'
+                });
+            });
+        }
+
+        // Scroll Progress Bar Logic
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const progressBar = document.getElementById('scroll-progress');
+            if (progressBar) progressBar.style.width = scrolled + '%';
+        });
+
+        // Mouse Glow Tracker
+        const mouseGlow = document.getElementById('mouse-glow');
+        if (mouseGlow && window.innerWidth > 768) {
+            window.addEventListener('mousemove', (e) => {
+                mouseGlow.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+            });
+        }
+
+        // Micro-interactions and Countdown
+        function updateCountdown() {
+            const countdownElements = document.querySelectorAll('#countdown .font-headline-md');
+            if (!countdownElements || countdownElements.length < 3) return;
+            let s = parseInt(countdownElements[2].innerText);
+            let m = parseInt(countdownElements[1].innerText);
+            let h = parseInt(countdownElements[0].innerText);
+
+            s--;
+            if (s < 0) { s = 59; m--; }
+            if (m < 0) { m = 59; h--; }
+            
+            countdownElements[2].innerText = s.toString().padStart(2, '0');
+            countdownElements[1].innerText = m.toString().padStart(2, '0');
+            countdownElements[0].innerText = h.toString().padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+
+        // Section Fade Up on Scroll
+        const observerOptions = {
+            threshold: 0.05
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-up');
+                    entry.target.classList.remove('opacity-0');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Active Link Highlighting on Scroll
+        const sections = document.querySelectorAll("section[id]");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        window.addEventListener("scroll", () => {
+            let current = "home";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop - 150;
+                const sectionHeight = section.offsetHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("text-primary", "border-b", "border-primary");
+                link.classList.add("text-on-surface");
+                if (link.getAttribute("href") === "#" + current) {
+                    link.classList.add("text-primary", "border-b", "border-primary");
+                    link.classList.remove("text-on-surface");
+                }
+            });
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                });
+            });
+        }
+
+        // Luxury Menu Controller: Live Search, Category Filter & Sorting
+        const menuSearchInput = document.getElementById('menu-search-input');
+        const menuTabs = document.querySelectorAll('.menu-tab');
+        const sortBtns = document.querySelectorAll('.sort-btn');
+        const menuCards = document.querySelectorAll('#menu-container .menu-card');
+        const menuContainer = document.getElementById('menu-container');
+        const slideLeftBtn = document.getElementById('slide-left-btn');
+        const slideRightBtn = document.getElementById('slide-right-btn');
+        const mostOrderedContainer = document.getElementById('most-ordered-container');
+        const mostOrderedLeftBtn = document.getElementById('most-ordered-left-btn');
+        const mostOrderedRightBtn = document.getElementById('most-ordered-right-btn');
+
+        if (slideLeftBtn && slideRightBtn && menuContainer) {
+            slideLeftBtn.addEventListener('click', () => {
+                menuContainer.scrollBy({ left: -320, behavior: 'smooth' });
+            });
+            slideRightBtn.addEventListener('click', () => {
+                menuContainer.scrollBy({ left: 320, behavior: 'smooth' });
+            });
+        }
+
+        if (mostOrderedLeftBtn && mostOrderedRightBtn && mostOrderedContainer) {
+            mostOrderedLeftBtn.addEventListener('click', () => {
+                mostOrderedContainer.scrollBy({ left: -340, behavior: 'smooth' });
+            });
+            mostOrderedRightBtn.addEventListener('click', () => {
+                mostOrderedContainer.scrollBy({ left: 340, behavior: 'smooth' });
+            });
+        }
+
+        let currentCategory = 'all';
+        let currentSort = 'default';
+        let searchQuery = '';
+
+        function updateMenuFilters() {
+            let visibleCount = 0;
+            let cardsArray = Array.from(menuCards);
+
+            // 1. Filter by Category & Search & Veg/NonVeg Sort
+            cardsArray.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const cardType = card.getAttribute('data-type');
+                const cardTitle = card.querySelector('h4') ? card.querySelector('h4').innerText.toLowerCase() : '';
+                const cardDesc = card.querySelector('p') ? card.querySelector('p').innerText.toLowerCase() : '';
+
+                let matchCategory = (currentCategory === 'all' || cardCategory === currentCategory);
+                let matchSearch = (searchQuery === '' || cardTitle.includes(searchQuery) || cardDesc.includes(searchQuery));
+                let matchType = true;
+
+                if (currentSort === 'veg-only' && cardType !== 'veg') matchType = false;
+                if (currentSort === 'non-veg-only' && cardType !== 'nonveg') matchType = false;
+
+                if (matchCategory && matchSearch && matchType) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Update Badge Count
+            if (countBadge) {
+                countBadge.innerText = visibleCount + ' Dishes';
+            }
+
+            // 2. Sort visible cards
+            if (currentSort === 'low-to-high' || currentSort === 'high-to-low' || currentSort === 'most-popular') {
+                cardsArray.sort((a, b) => {
+                    const priceA = parseInt(a.getAttribute('data-price') || '0');
+                    const priceB = parseInt(b.getAttribute('data-price') || '0');
+                    const popA = parseInt(a.getAttribute('data-popular') || '0');
+                    const popB = parseInt(b.getAttribute('data-popular') || '0');
+
+                    if (currentSort === 'low-to-high') return priceA - priceB;
+                    if (currentSort === 'high-to-low') return priceB - priceA;
+                    if (currentSort === 'most-popular') return popB - popA;
+                    return 0;
+                });
+
+                if (menuContainer) {
+                    cardsArray.forEach(card => menuContainer.appendChild(card));
+                }
+            }
+        }
+
+        // Search Input Listener
+        if (menuSearchInput) {
+            menuSearchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.toLowerCase().trim();
+                updateMenuFilters();
+            });
+        }
+
+        // Category Tabs Listener
+        if (menuTabs.length > 0) {
+            menuTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    currentCategory = tab.getAttribute('data-category');
+                    
+                    menuTabs.forEach(t => {
+                        t.classList.remove('bg-primary', 'text-on-primary', 'shadow-[0_0_15px_rgba(212,175,55,0.4)]', 'font-bold', 'active-tab');
+                        t.classList.add('border', 'border-primary/30', 'text-on-surface', 'font-medium');
+                    });
+                    tab.classList.add('bg-primary', 'text-on-primary', 'shadow-[0_0_15px_rgba(212,175,55,0.4)]', 'font-bold', 'active-tab');
+                    tab.classList.remove('border', 'border-primary/30', 'text-on-surface', 'font-medium');
+
+                    updateMenuFilters();
+
+                    if (menuContainer) {
+                        menuContainer.scrollTo({ left: 0, behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        // Sort Buttons Listener
+        if (sortBtns.length > 0) {
+            sortBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentSort = btn.getAttribute('data-sort');
+                    
+                    sortBtns.forEach(b => {
+                        if (b.getAttribute('data-sort') !== 'veg-only' && b.getAttribute('data-sort') !== 'non-veg-only') {
+                            b.classList.remove('bg-primary', 'text-on-primary', 'font-bold');
+                            b.classList.add('border', 'border-primary/30', 'text-on-surface', 'font-medium');
+                        }
+                    });
+                    
+                    if (currentSort !== 'veg-only' && currentSort !== 'non-veg-only') {
+                        btn.classList.add('bg-primary', 'text-on-primary', 'font-bold');
+                        btn.classList.remove('border', 'border-primary/30', 'text-on-surface', 'font-medium');
+                    }
+
+                    updateMenuFilters();
+                });
+            });
+        }
+
+        // Menu Rate List Modal & Toggle Controller
+        const viewAllBtn = document.getElementById('view-all-menu-btn');
+        const viewAllText = document.getElementById('view-all-text');
+        const viewAllIcon = document.getElementById('view-all-icon');
+        const fullMenuList = document.getElementById('full-menu-list-container');
+        const menuModal = document.getElementById('menu-list-modal');
+        const closeModalBtn = document.getElementById('close-menu-modal');
+
+        if (viewAllBtn) {
+            viewAllBtn.addEventListener('click', () => {
+                if (menuModal) {
+                    menuModal.classList.remove('hidden');
+                    setTimeout(() => {
+                        menuModal.classList.remove('opacity-0');
+                        const card = menuModal.querySelector('.glass-card');
+                        if (card) {
+                            card.classList.remove('scale-95');
+                            card.classList.add('scale-100');
+                        }
+                    }, 10);
+                } else if (fullMenuList) {
+                    const isHidden = fullMenuList.classList.contains('hidden');
+                    if (isHidden) {
+                        fullMenuList.classList.remove('hidden');
+                        if (viewAllText) viewAllText.innerText = 'COLLAPSE MENU LIST';
+                        if (viewAllIcon) viewAllIcon.style.transform = 'rotate(180deg)';
+                        fullMenuList.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        fullMenuList.classList.add('hidden');
+                        if (viewAllText) viewAllText.innerText = 'VIEW ALL MENU (16 ITEMS)';
+                        if (viewAllIcon) viewAllIcon.style.transform = 'rotate(0deg)';
+                    }
+                }
+            });
+        }
+
+        if (closeModalBtn && menuModal) {
+            function closeModal() {
+                menuModal.classList.add('opacity-0');
+                const card = menuModal.querySelector('.glass-card');
+                if (card) {
+                    card.classList.remove('scale-100');
+                    card.classList.add('scale-95');
+                }
+                setTimeout(() => {
+                    menuModal.classList.add('hidden');
+                }, 300);
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            menuModal.addEventListener('click', (e) => {
+                if (e.target === menuModal) {
+                    closeModal();
+                }
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !menuModal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+        }
+
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const category = tab.getAttribute('data-category');
+                
+                menuTabs.forEach(t => {
+                    t.classList.remove('bg-primary', 'text-on-primary', 'shadow-lg', 'active-tab');
+                    t.classList.add('border', 'border-primary/30', 'text-on-surface');
+                });
+                tab.classList.add('bg-primary', 'text-on-primary', 'shadow-lg', 'active-tab');
+                tab.classList.remove('border', 'border-primary/30', 'text-on-surface');
+
+                menuCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+
+<!-- Full Menu List Modal Popup -->
+<div id="menu-list-modal" class="fixed inset-0 z-[150] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-all duration-300 opacity-0">
+    <div class="glass-card w-full max-w-4xl max-h-[90vh] rounded-3xl border border-primary/30 shadow-2xl flex flex-col overflow-hidden transform scale-95 transition-all duration-300">
+        
+        <!-- Modal Header -->
+        <div class="p-6 md:p-8 border-b border-primary/20 flex justify-between items-center bg-black/40">
+            <div>
+                <span class="text-primary font-label-caps text-xs uppercase tracking-widest block mb-1">Hunger World Official Rate List</span>
+                <h3 class="text-2xl md:text-3xl text-white font-bold font-headline-sm">Complete Food Menu (16 Items)</h3>
+            </div>
+            <button id="close-menu-modal" class="w-10 h-10 rounded-full bg-primary/10 border border-primary/30 text-primary hover:bg-primary hover:text-on-primary flex items-center justify-center transition-all cursor-pointer">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+        </div>
+
+        <!-- Modal Body (Categorized Rate List) -->
+        <div class="p-6 md:p-8 overflow-y-auto space-y-8 divide-y divide-primary/10">
+
+            <!-- Category 1: Noodles & Manchurian -->
+            <div>
+                <h4 class="text-lg font-bold text-primary font-label-caps uppercase tracking-wider mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined">ramen_dining</span> Noodles & Manchurian
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Veg Noodles -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Veg Noodles</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹30 | Full ₹60</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Veg%20Noodles" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Egg Noodles -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Egg Noodles</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹50 | Full ₹100</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Egg%20Noodles" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Chicken Noodles -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Chicken Noodles</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹70 | Full ₹100</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chicken%20Noodles" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Veg Manchurian -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Veg Manchurian</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹40 | Full ₹80</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Veg%20Manchurian" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Chilli Momo -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all md:col-span-2">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Chilli Momo</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹40 | Full ₹80</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chilli%20Momo" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 2: Chilli Specials -->
+            <div class="pt-6">
+                <h4 class="text-lg font-bold text-primary font-label-caps uppercase tracking-wider mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined">local_fire_department</span> Chilli Specials
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Chilli Chicken Boneless -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Chilli Chicken (Boneless)</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹80 | Full ₹160</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chilli%20Chicken%20Boneless" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Chilli Chicken Bone -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Chilli Chicken (Bone)</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹70 | Full ₹140</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chilli%20Chicken%20Bone" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Paneer Chilli -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Paneer Chilli</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹80 | Full ₹160</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Paneer%20Chilli" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Mushroom Chilli -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Mushroom Chilli</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹80 | Full ₹160</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Mushroom%20Chilli" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 3: Lacha Rolls -->
+            <div class="pt-6">
+                <h4 class="text-lg font-bold text-primary font-label-caps uppercase tracking-wider mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined">bakery_dining</span> Lacha Rolls
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Lacha Veg Roll -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Lacha Veg Roll</h5>
+                                <span class="text-xs text-on-surface-variant">Price: ₹40</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Lacha%20Veg%20Roll" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Lacha Egg Roll -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Lacha Egg Roll</h5>
+                                <span class="text-xs text-on-surface-variant">Price: ₹50</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Lacha%20Egg%20Roll" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Lacha Chicken Roll -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Lacha Chicken Roll</h5>
+                                <span class="text-xs text-on-surface-variant">Price: ₹80</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Lacha%20Chicken%20Roll" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category 4: Fried Rice -->
+            <div class="pt-6">
+                <h4 class="text-lg font-bold text-primary font-label-caps uppercase tracking-wider mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined">rice_bowl</span> Fried Rice
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Veg Fried Rice -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Veg Fried Rice</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹60 | Full ₹70</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Veg%20Fried%20Rice" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Paneer Fried Rice -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Paneer Fried Rice</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹60 | Full ₹100</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Paneer%20Fried%20Rice" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Chicken Fried Rice -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Chicken Fried Rice</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹100 | Full ₹120</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Chicken%20Fried%20Rice" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                    <!-- Special Chicken Fried Rice -->
+                    <div class="bg-surface-container-high/60 p-4 rounded-2xl border border-primary/10 flex justify-between items-center hover:border-primary/40 transition-all">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                            <div>
+                                <h5 class="text-white font-bold text-base">Special Chicken Fried Rice</h5>
+                                <span class="text-xs text-on-surface-variant">Half ₹100 | Full ₹150</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20order%20Special%20Chicken%20Fried%20Rice" target="_blank" class="bg-primary/10 text-primary hover:bg-primary hover:text-on-primary border border-primary/30 text-xs px-3.5 py-1.5 rounded-xl transition-all font-bold">Order</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="p-6 border-t border-primary/20 bg-black/40 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-xs text-on-surface-variant text-center sm:text-left">
+                📍 Location: Lal Chowk, near Railway School, Khagaul, Patna
+            </p>
+            <a href="https://wa.me/917004265124?text=Hi%20Hunger%20World,%20I%20want%20to%20place%20an%20order" target="_blank" class="bg-primary text-on-primary font-label-caps text-xs px-8 py-3 rounded-xl font-bold hover:scale-105 transition-transform flex items-center gap-2 shadow-lg">
+                Order via WhatsApp <span class="material-symbols-outlined text-base">chat</span>
+            </a>
+        </div>
+
+    </div>
+</div>
+</body></html>
